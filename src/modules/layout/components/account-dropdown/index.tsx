@@ -17,10 +17,9 @@ export default function AccountDropdown({ customer }: { customer: any }) {
   if (!customer) {
     return (
       <LocalizedClientLink
-        className="text-[10px] tracking-[0.2em] uppercase text-stone-500 hover:text-stone-900 transition-all duration-300 font-light border-b border-transparent hover:border-stone-400 pb-px"
+        className="text-[10px] tracking-[0.2em] uppercase text-stone-500 hover:text-stone-900 transition-all duration-300 font-light border-b border-transparent hover:border-stone-400 pb-px font-style"
         href="/account"
         data-testid="nav-account-link"
-        style={{ fontFamily: "'Cormorant Garamond', serif" }}
       >
         Sign In
       </LocalizedClientLink>
@@ -32,24 +31,24 @@ export default function AccountDropdown({ customer }: { customer: any }) {
       {({ open, close }) => (
         <>
           <Popover.Button
-            className="focus:outline-none flex items-center justify-center text-stone-600 transition-colors duration-300 group"
-            data-testid="nav-account-link"
-          >
-            {/* Minimal monogram / person icon */}
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="26"
-              height="26"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+              className="focus:outline-none flex items-center justify-center text-black transition-colors duration-300 group translate-y-[1px]"
+              data-testid="nav-account-link"
             >
-              <path d="M18 20a6 6 0 0 0-12 0" />
-              <circle cx="12" cy="10" r="4" />
+              {/* Minimal monogram / person icon */}
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+            >
               <circle cx="12" cy="12" r="10" />
+              <circle cx="12" cy="9.5" r="3.5" />
+              <path d="M5.3 19c.3-3.4 3.2-6 6.7-6s6.4 2.6 6.7 6" />
             </svg>
           </Popover.Button>
 
@@ -70,14 +69,12 @@ export default function AccountDropdown({ customer }: { customer: any }) {
                 {/* Customer greeting */}
                 <div className="px-5 py-3 border-b border-stone-100">
                   <p
-                    className="text-[10px] tracking-[0.15em] uppercase text-stone-400 font-light"
-                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                  >
+                  className="text-[10px] tracking-[0.15em] uppercase text-stone-400 font-light font-style"
+                >
                     Welcome back
                   </p>
                   <p
-                    className="text-xs text-stone-700 font-light mt-0.5 truncate"
-                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    className="text-xs text-stone-700 font-light mt-0.5 truncate font-style"
                   >
                     {customer.first_name || customer.email}
                   </p>
@@ -85,8 +82,7 @@ export default function AccountDropdown({ customer }: { customer: any }) {
 
                 <LocalizedClientLink
                   href="/account"
-                  className="px-5 py-2.5 text-[10px] tracking-[0.15em] uppercase text-stone-900 hover:text-stone-900  transition-all duration-200 font-light"
-                  style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                  className="px-5 py-2.5 text-[10px] tracking-[0.15em] uppercase text-stone-900 hover:text-stone-900  transition-all duration-200 font-light font-style"
                   onClick={close}
                 >
                   My Account
@@ -94,8 +90,7 @@ export default function AccountDropdown({ customer }: { customer: any }) {
 
                 <button
                   onClick={() => { handleSignOut(); close() }}
-                  className="px-5 py-2.5 text-[10px] tracking-[0.15em] uppercase text-stone-900 hover:text-stone-900 hover:bg-stone-50 text-left w-full border-t border-stone-100 transition-all duration-200 font-light"
-                  style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                  className="px-5 py-2.5 text-[10px] tracking-[0.15em] uppercase text-stone-900 hover:text-stone-900 hover:bg-stone-50 text-left w-full border-t border-stone-100 transition-all duration-200 font-light font-style"
                 >
                   Sign Out
                 </button>

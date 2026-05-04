@@ -26,37 +26,35 @@ export default async function Nav() {
         {/* Subtle texture overlay */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(255,255,255,0.6)_0%,_transparent_70%)] pointer-events-none" />
 
-        <nav className="relative content-container flex items-center justify-between w-full h-[60px]">
+        <nav className="relative content-container flex items-center justify-between w-full h-[52px]">
 
-          {/* Left: Hamburger menu */}
+          {/* Left: Brand */}
           <div className="flex-1 basis-0 h-full flex items-center">
-            <SideMenu regions={regions} locales={locales} currentLocale={currentLocale} />
-          </div>
-
-          {/* Center: Brand */}
-          <div className="flex items-center h-full">
             <LocalizedClientLink
               href="/"
-              className="group flex flex-col items-center gap-0.5"
+              className="group flex flex-col items-start"
               data-testid="nav-store-link"
             >
               <span
-                className="text-[18px] md:text-3xl tracking-[0.45em] font-light text-stone-800 uppercase "
-                style={{ fontFamily: "'Cormorant Garamond', 'Didot', 'Georgia', serif", letterSpacing: "0.32em" }}
+                className="text-[22px] md:text-3xl font-light tracking-[0.1em] text-black uppercase font-style"
               >
                 ROMANOIR
               </span>
-              <span className="block w-16 h-px bg-stone-300 transition-all duration-500 group-hover:w-12 group-hover:bg-stone-400" />
             </LocalizedClientLink>
           </div>
 
-          {/* Right: Account + Cart */}
-          <div className="flex items-center gap-x-5 h-full flex-1 basis-0 justify-end">
+          {/* Center: Empty for layout balance */}
+          <div className="flex items-center h-full">
+          </div>
+
+          {/* Right: Account + Cart + Menu */}
+          <div className="flex items-center gap-x-4 md:gap-x-7 h-full flex-1 basis-0 justify-end text-black">
             <AccountDropdown customer={customer} />
+            
             <Suspense
               fallback={
                 <LocalizedClientLink
-                  className="text-stone-500 hover:text-stone-800 transition-colors text-xs tracking-widest uppercase"
+                  className="text-black hover:text-stone-800 transition-colors text-xs tracking-widest uppercase"
                   href="/cart"
                   data-testid="nav-cart-link"
                 >
@@ -66,6 +64,8 @@ export default async function Nav() {
             >
               <CartButton />
             </Suspense>
+
+            <SideMenu regions={regions} locales={locales} currentLocale={currentLocale} />
           </div>
 
         </nav>
@@ -75,4 +75,4 @@ export default async function Nav() {
       <div className="h-px bg-gradient-to-r from-transparent via-stone-300/60 to-transparent" />
     </div>
   )
-}
+} 

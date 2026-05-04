@@ -109,4 +109,8 @@
   .text-3xl-semi {
     @apply text-[32px] leading-[44px] font-semibold;
   }
+
+  .font-style {
+    font-family: 'Cormorant Garamond', 'Didot', 'Georgia', serif;
+  }
 }

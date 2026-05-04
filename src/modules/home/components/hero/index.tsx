@@ -78,16 +78,16 @@ const ImageSlider = () => {
               className="object-cover"
               priority={index === 0} // Load first image immediately
             />
-            
+
             {/* Overlay for text readability */}
             {/* <div className="absolute inset-0 bg-black/30 flex flex-col justify-center items-center text-center px-4"> */}
-              {/* <h2 className="text-white text-2xl sm:text-4xl md:text-5xl font-bold mb-2 drop-shadow-lg">
+            {/* <h2 className="text-white text-2xl sm:text-4xl md:text-5xl font-bold mb-2 drop-shadow-lg">
                 {slide.title}
               </h2>
               <p className="text-white/90 text-sm sm:text-lg md:text-xl drop-shadow-md">
                 {slide.subtitle}
               </p> */}
-              {/* <Button 
+            {/* <Button 
                 variant="secondary" 
                 className="mt-6 bg-white text-black hover:bg-gray-200"
                 onClick={() => console.log("CTA Clicked")}
@@ -121,9 +121,8 @@ const ImageSlider = () => {
           <button
             key={index}
             onClick={() => goToSlide(index)}
-            className={`w-1.5 h-1.5 rounded-full transition-all ${
-              currentSlide === index ? "bg-white scale-125" : "bg-white/50"
-            }`}
+            className={`w-1.5 h-1.5 rounded-full transition-all ${currentSlide === index ? "bg-white scale-125" : "bg-white/50"
+              }`}
             aria-label={`Go to slide ${index + 1}`}
           />
         ))}

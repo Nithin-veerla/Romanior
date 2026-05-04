@@ -67,19 +67,19 @@ const CartDropdown = ({
       <Popover className="relative h-full">
         <PopoverButton className="h-full focus:outline-none">
           <LocalizedClientLink
-            className="group flex items-center text-stone-600 transition-colors duration-300"
+            className="group flex items-center text-black transition-colors duration-300"
             href="/cart"
             data-testid="nav-cart-link"
           >
             {/* Minimal bag icon */}
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="26"
-              height="26"
+              width="28"
+              height="28"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.5"
+              strokeWidth="1"
               strokeLinecap="round"
               strokeLinejoin="round"
             >
@@ -88,8 +88,7 @@ const CartDropdown = ({
             </svg>
             {totalItems > 0 && (
               <span
-                className="flex items-center justify-center w-4 h-4 rounded-full bg-stone-800 text-white text-[9px] font-light tracking-wider"
-                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                className="flex items-center justify-center w-4 h-4 rounded-full bg-black text-white text-[11px] font-medium tracking-tighter font-style -ml-2 -translate-y-2 z-10"
               >
                 {totalItems}
               </span>
@@ -118,15 +117,13 @@ const CartDropdown = ({
             {/* Header */}
             <div className="px-6 py-4 flex items-center justify-between border-b border-stone-100">
               <h3
-                className="text-[10px] tracking-[0.3em] uppercase text-stone-400 font-light"
-                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                className="text-[10px] tracking-[0.3em] uppercase text-stone-400 font-light font-style"
               >
                 Your Selection
               </h3>
               {totalItems > 0 && (
                 <span
-                  className="text-[10px] tracking-[0.15em] text-stone-400 font-light"
-                  style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                  className="text-[10px] tracking-[0.15em] text-stone-400 font-light font-style"
                 >
                   {totalItems} {totalItems === 1 ? "piece" : "pieces"}
                 </span>
@@ -168,8 +165,7 @@ const CartDropdown = ({
                               <LocalizedClientLink
                                 href={`/products/${item.product_handle}`}
                                 data-testid="product-link"
-                                className="text-xs font-light text-stone-800 hover:text-stone-500 transition-colors duration-200 leading-snug tracking-wide line-clamp-2"
-                                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                                className="text-xs font-light text-stone-800 hover:text-stone-500 transition-colors duration-200 leading-snug tracking-wide line-clamp-2 font-style"
                               >
                                 {item.title}
                               </LocalizedClientLink>
@@ -189,10 +185,7 @@ const CartDropdown = ({
                                 data-value={item.variant}
                               />
                               <span
-                                className="text-[10px] tracking-[0.1em] text-stone-400 font-light"
-                                data-testid="cart-item-quantity"
-                                data-value={item.quantity}
-                                style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                                className="text-[10px] tracking-[0.1em] text-stone-400 font-light font-style"
                               >
                                 Qty {item.quantity}
                               </span>
@@ -215,17 +208,15 @@ const CartDropdown = ({
                 <div className="border-t border-stone-200 px-6 py-4 space-y-4 bg-[#F7F6F3]">
                   <div className="flex items-baseline justify-between">
                     <span
-                      className="text-[10px] tracking-[0.2em] uppercase text-stone-400 font-light"
-                      style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                      className="text-[10px] tracking-[0.2em] uppercase text-stone-400 font-light font-style"
                     >
                       Subtotal
                       <span className="ml-1 normal-case tracking-normal text-stone-300">(excl. tax)</span>
                     </span>
                     <span
-                      className="text-sm font-light text-stone-800 tracking-wider"
+                      className="text-sm font-light text-stone-800 tracking-wider font-style"
                       data-testid="cart-subtotal"
                       data-value={subtotal}
-                      style={{ fontFamily: "'Cormorant Garamond', serif" }}
                     >
                       {convertToLocale({
                         amount: subtotal,
@@ -236,8 +227,7 @@ const CartDropdown = ({
 
                   <LocalizedClientLink href="/cart" passHref>
                     <button
-                      className="w-full py-3 border border-stone-800 bg-transparent text-stone-800 text-[10px] tracking-[0.3em] uppercase font-light hover:bg-stone-800 hover:text-white transition-all duration-300"
-                      style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                      className="w-full py-3 border border-stone-800 bg-transparent text-stone-800 text-[10px] tracking-[0.3em] uppercase font-light hover:bg-stone-800 hover:text-white transition-all duration-300 font-style"
                       data-testid="go-to-cart-button"
                     >
                       View Bag
@@ -250,8 +240,7 @@ const CartDropdown = ({
               <div className="flex flex-col items-center justify-center py-16 px-6 gap-4">
                 <div className="w-8 h-px bg-stone-300" />
                 <p
-                  className="text-[10px] tracking-[0.2em] uppercase text-stone-400 font-light text-center"
-                  style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                  className="text-[10px] tracking-[0.2em] uppercase text-stone-400 font-light text-center font-style"
                 >
                   Your bag is empty
                 </p>
@@ -259,8 +248,7 @@ const CartDropdown = ({
                 <LocalizedClientLink href="/store">
                   <button
                     onClick={close}
-                    className="mt-2 text-[9px] tracking-[0.3em] uppercase text-stone-500 border-b border-stone-300 hover:text-stone-900 hover:border-stone-700 transition-all duration-300 pb-px font-light"
-                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
+                    className="mt-2 text-[9px] tracking-[0.3em] uppercase text-stone-500 border-b border-stone-300 hover:text-stone-900 hover:border-stone-700 transition-all duration-300 pb-px font-light font-style"
                   >
                     Explore the collection
                   </button>

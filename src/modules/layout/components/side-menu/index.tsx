@@ -49,22 +49,22 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
             <>
               <div className="relative flex h-full">
                 <Popover.Button
-                  className="p-2 hover:bg-gray-100 rounded-md text-stone-600"
+                  className="p-2 hover:bg-gray-100 rounded-md text-black focus:outline-none"
                   aria-label="Open menu"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    width="26"
-                    height="26"
+                    width="28"
+                    height="28"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="1.5"
+                    strokeWidth="1"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   >
                     <line x1="3" y1="6" x2="21" y2="6"></line>
-                    <line x1="3" y1="12" x2="14" y2="12"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
                     <line x1="3" y1="18" x2="21" y2="18"></line>
                   </svg>
                 </Popover.Button>
@@ -81,24 +81,26 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
               <Transition
                 show={open}
                 as={Fragment}
-                enter="transition ease-out duration-150"
-                enterFrom="opacity-0"
-                enterTo="opacity-100 backdrop-blur-2xl"
-                leave="transition ease-in duration-150"
-                leaveFrom="opacity-100 backdrop-blur-2xl"
-                leaveTo="opacity-0"
+                enter="transition ease-in-out duration-300 transform"
+                enterFrom="translate-x-full"
+                enterTo="translate-x-0"
+                leave="transition ease-in-out duration-300 transform"
+                leaveFrom="translate-x-0"
+                leaveTo="translate-x-full"
               >
-                <PopoverPanel className="flex flex-col absolute w-full md:w-1/2 lg:w-1/3 h-screen z-[51] inset-x-0 text-sm text-black ">
+                <PopoverPanel className="fixed right-0 top-0 w-full md:w-[400px] h-screen z-[51] text-sm text-black outline-none">
                   <div
                     data-testid="nav-menu-popup"
-                    className="flex flex-col h-full bg-white justify-between p-6"
+                    className="flex flex-col h-full bg-white justify-between p-4"
                   >
                     {/* Header */}
                     <div>
                       <div className="flex justify-between items-center" id="xmark">
-                        <h1 className="text-3xl font-serif">ROMANOIR</h1>
-                        <button data-testid="close-menu-button" onClick={close}>
-                          <XMark />
+                        <div>
+                          <h1 className="text-xl md:text-3xl font-light uppercase tracking-[0.1em] font-style text-stone-900 leading-none">ROMANOIR</h1>
+                        </div>
+                        <button data-testid="close-menu-button" onClick={close} className="text-stone-400 hover:text-stone-900 transition-colors">
+                          <XMark className="w-5 h-5" />
                         </button>
                       </div>
 
@@ -215,4 +217,4 @@ const SideMenu = ({ regions, locales, currentLocale }: SideMenuProps) => {
   )
 }
 
-export default SideMenu
+export default SideMenu 
